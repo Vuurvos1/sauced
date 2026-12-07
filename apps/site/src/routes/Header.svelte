@@ -152,6 +152,18 @@
 		}
 	}
 
+	/**
+	 * Closes the panel on a press anywhere else. bits-ui does not dismiss a Popover that has
+	 * no Popover.Trigger, and this one is driven by the search box. The search box counts as
+	 * inside, and so does the panel, which is portaled out of the header.
+	 */
+	function closeOnOutsidePress(event: PointerEvent) {
+		if (!open) return;
+		const target = event.target as Node;
+		if (anchor?.contains(target) || document.getElementById(panelId)?.contains(target)) return;
+		open = false;
+	}
+
 	/** `/` and ⌘K reach the search box from anywhere on the page. */
 	function handleShortcut(event: KeyboardEvent) {
 		const target = event.target as HTMLElement | null;
@@ -188,7 +200,7 @@
 	});
 </script>
 
-<svelte:window onkeydown={handleShortcut} />
+<svelte:window onkeydown={handleShortcut} onpointerdown={closeOnOutsidePress} />
 
 {#snippet results()}
 	<!-- Sauces -->
@@ -449,13 +461,6 @@
 							strategy="fixed"
 							trapFocus={false}
 							onOpenAutoFocus={(event: Event) => event.preventDefault()}
-							onInteractOutside={(event: PointerEvent) => {
-								// The search box drives the panel, so clicks on it are never "outside".
-								if (anchor?.contains(event.target as Node)) return;
-								// bits-ui only closes the panel itself when a Popover.Trigger owns it,
-								// and a combobox has none.
-								open = false;
-							}}
 						>
 							{#snippet child({ wrapperProps, props, open: isOpen }: ChildProps)}
 								{#if isOpen}

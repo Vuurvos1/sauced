@@ -29,5 +29,5 @@ export function getDb(dbUrl, options) {
 	}
 
 	const client = postgres(dbUrl, options);
-	return drizzle(client, { schema });
+	return drizzle({ client });
 }

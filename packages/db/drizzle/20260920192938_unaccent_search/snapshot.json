@@ -1,0 +1,123 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "75fdc2f1-6d1f-4e6e-ae0e-4a055277cb2e",
+	"prevIds": ["d94e16da-0ea7-4ac3-8b58-a53264569bc7"],
+	"footprints": [
+		{
+			"statementType": "recreate_index",
+			"statementTarget": ["index", "public", "hot_sauces", "hot_sauces_name_trgm_idx"],
+			"writes": [
+				"s|idx|public.hot_sauces_name_trgm_idx",
+				"n|idx|public.hot_sauces_name_trgm_idx",
+				"e|idx|public.hot_sauces_name_trgm_idx",
+				"n|rel|public.hot_sauces_name_trgm_idx"
+			],
+			"reads": ["n|tbl|public.hot_sauces", "n|sch|public"],
+			"sharedWrites": [],
+			"sqlHash": "9814c297a6fc1cc9"
+		},
+		{
+			"statementType": "recreate_index",
+			"statementTarget": ["index", "public", "hot_sauces", "hot_sauces_description_trgm_idx"],
+			"writes": [
+				"s|idx|public.hot_sauces_description_trgm_idx",
+				"n|idx|public.hot_sauces_description_trgm_idx",
+				"e|idx|public.hot_sauces_description_trgm_idx",
+				"n|rel|public.hot_sauces_description_trgm_idx"
+			],
+			"reads": ["n|tbl|public.hot_sauces", "n|sch|public"],
+			"sharedWrites": [],
+			"sqlHash": "4f986bd1431d2da1"
+		},
+		{
+			"statementType": "recreate_index",
+			"statementTarget": ["index", "public", "makers", "makers_name_trgm_idx"],
+			"writes": [
+				"s|idx|public.makers_name_trgm_idx",
+				"n|idx|public.makers_name_trgm_idx",
+				"e|idx|public.makers_name_trgm_idx",
+				"n|rel|public.makers_name_trgm_idx"
+			],
+			"reads": ["n|tbl|public.makers", "n|sch|public"],
+			"sharedWrites": [],
+			"sqlHash": "a6c0ce4ec14e19c8"
+		},
+		{
+			"statementType": "recreate_index",
+			"statementTarget": ["index", "public", "stores", "stores_name_trgm_idx"],
+			"writes": [
+				"s|idx|public.stores_name_trgm_idx",
+				"n|idx|public.stores_name_trgm_idx",
+				"e|idx|public.stores_name_trgm_idx",
+				"n|rel|public.stores_name_trgm_idx"
+			],
+			"reads": ["n|tbl|public.stores", "n|sch|public"],
+			"sharedWrites": [],
+			"sqlHash": "1e8d027433cb5727"
+		}
+	],
+	"deltas": [
+		{
+			"op": "alter",
+			"key": "indexes\u0000[\"public\",\"hot_sauces_name_trgm_idx\"]",
+			"set": {
+				"columns": [
+					{
+						"value": "immutable_unaccent(\"name\") gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				]
+			}
+		},
+		{
+			"op": "alter",
+			"key": "indexes\u0000[\"public\",\"hot_sauces_description_trgm_idx\"]",
+			"set": {
+				"columns": [
+					{
+						"value": "immutable_unaccent(\"description\") gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				]
+			}
+		},
+		{
+			"op": "alter",
+			"key": "indexes\u0000[\"public\",\"makers_name_trgm_idx\"]",
+			"set": {
+				"columns": [
+					{
+						"value": "immutable_unaccent(\"name\") gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				]
+			}
+		},
+		{
+			"op": "alter",
+			"key": "indexes\u0000[\"public\",\"stores_name_trgm_idx\"]",
+			"set": {
+				"columns": [
+					{
+						"value": "immutable_unaccent(\"name\") gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				]
+			}
+		}
+	]
+}

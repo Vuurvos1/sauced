@@ -31,7 +31,7 @@ export default async function globalSetup() {
 	}
 
 	const client = postgres(dbUrl, { max: 1 });
-	const db = drizzle(client, { schema });
+	const db = drizzle({ client });
 
 	try {
 		await migrate(db, {
@@ -47,7 +47,7 @@ export default async function globalSetup() {
 		// Standalone better-auth instance for seeding. Mirrors prod config
 		// minus SvelteKit plugins that won't resolve outside Vite.
 		const setupAuth = betterAuth({
-			database: drizzleAdapter(db, { provider: 'pg' }),
+			database: drizzleAdapter(db, { provider: 'pg', schema }),
 			emailAndPassword: {
 				enabled: true,
 				requireEmailVerification: true

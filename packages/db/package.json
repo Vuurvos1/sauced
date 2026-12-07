@@ -19,8 +19,7 @@
 		"./testing": "./testing.js"
 	},
 	"peerDependencies": {
-		"drizzle-orm": "catalog:",
-		"drizzle-zod": "catalog:"
+		"drizzle-orm": "catalog:"
 	},
 	"dependencies": {
 		"postgres": "catalog:"
@@ -30,7 +29,6 @@
 		"@softwaretechnik/dbml-renderer": "^1.0.31",
 		"drizzle-dbml-generator": "^0.10.0",
 		"drizzle-kit": "catalog:",
-		"drizzle-orm": "catalog:",
-		"drizzle-zod": "catalog:"
+		"drizzle-orm": "catalog:"
 	}
 }

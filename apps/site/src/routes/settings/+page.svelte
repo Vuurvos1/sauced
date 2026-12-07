@@ -4,7 +4,7 @@
 	import DeleteAccountDialog from './DeleteAcountDialog.svelte';
 	import Meta from '#lib/components/Meta.svelte';
 	import { enhance } from '$app/forms';
-	import { z } from 'zod/v4';
+	import { z } from 'zod';
 
 	let { data } = $props();
 

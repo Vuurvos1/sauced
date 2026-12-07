@@ -52,7 +52,8 @@ export const sendPasswordResetEmail = async (email: string, url: string) => {
 
 export async function sendEmail({ email, subject, htmlContent }: EmailParams) {
 	const { error } = await (resend ??= new Resend(RESEND_API_KEY)).emails.send({
-		from: 'Sauced <onboarding@resend.dev>',
+		// Resend's shared onboarding@resend.dev only delivers to the account owner.
+		from: 'Sauced <noreply@hotsauced.app>',
 		to: [email],
 		subject,
 		html: htmlContent

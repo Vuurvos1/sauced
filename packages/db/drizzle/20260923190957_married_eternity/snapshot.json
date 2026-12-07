@@ -1,0 +1,57 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "fb013378-2fa6-4b3a-b7d2-a8a0d5926b44",
+	"prevIds": ["a5df605d-aced-40e9-9d2c-dcb21b3bd1c5"],
+	"footprints": [
+		{
+			"statementType": "drop_unique",
+			"statementTarget": ["table", "public", "hot_sauces"],
+			"writes": [
+				"s|uq|public.hot_sauces.hot_sauces_name_unique",
+				"n|uq|public.hot_sauces.hot_sauces_name_unique",
+				"e|uq|public.hot_sauces.hot_sauces_name_unique",
+				"n|con|public.hot_sauces.hot_sauces_name_unique",
+				"n|rel|public.hot_sauces_name_unique"
+			],
+			"reads": ["n|tbl|public.hot_sauces", "n|sch|public", "e|col|public.hot_sauces.name"],
+			"sharedWrites": ["e|uniqueness|public.hot_sauces.name"]
+		},
+		{
+			"statementType": "add_unique",
+			"statementTarget": ["table", "public", "hot_sauces"],
+			"writes": [
+				"s|uq|public.hot_sauces.hot_sauces_maker_name_unique",
+				"n|uq|public.hot_sauces.hot_sauces_maker_name_unique",
+				"e|uq|public.hot_sauces.hot_sauces_maker_name_unique",
+				"n|con|public.hot_sauces.hot_sauces_maker_name_unique",
+				"n|rel|public.hot_sauces_maker_name_unique"
+			],
+			"reads": [
+				"n|tbl|public.hot_sauces",
+				"n|sch|public",
+				"n|col|public.hot_sauces.maker_id",
+				"n|col|public.hot_sauces.name"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "hot_sauces",
+				"name": "hot_sauces_maker_name_unique",
+				"nameExplicit": true,
+				"columns": ["maker_id", "name"],
+				"nullsNotDistinct": false,
+				"entityType": "uniques"
+			}
+		},
+		{
+			"op": "drop",
+			"key": "uniques\u0000[\"public\",\"hot_sauces\",\"hot_sauces_name_unique\"]"
+		}
+	]
+}

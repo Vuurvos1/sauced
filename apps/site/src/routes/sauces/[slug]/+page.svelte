@@ -5,7 +5,7 @@
 	import dayjs from '#lib/dayjs.js';
 	import StarRating from '#lib/components/StarRating.svelte';
 	import StarRater from '#lib/components/StarRater.svelte';
-	import { ListPlus, ListMinus, Check, ArrowUpRight, Trash2 } from '@o7/icon/lucide';
+	import { ListPlus, ListMinus, Check, ArrowUpRight, Trash } from '@o7/icon/lucide';
 	import { Dialog } from '#lib/components/dialog/index.js';
 	import Meta from '#lib/components/Meta.svelte';
 	import { toast } from 'svelte-sonner';
@@ -206,7 +206,7 @@
 							class="text-gray-400 transition-colors hover:text-red-600"
 							title="Remove review"
 						>
-							<Trash2 size={16}></Trash2>
+							<Trash size={16}></Trash>
 						</button>
 					</form>
 				{/if}

@@ -10,7 +10,7 @@ import {
 } from '@app/db/schema';
 import { error, fail } from '@sveltejs/kit';
 import { and, eq, not } from 'drizzle-orm';
-import { z } from 'zod/v4';
+import { z } from 'zod';
 
 export async function load({ params, locals: { user } }) {
 	const slug = params.slug;

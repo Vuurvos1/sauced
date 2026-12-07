@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Dialog from '#lib/components/dialog/dialog.svelte';
-	import { TriangleAlert } from '@o7/icon';
+	import { TriangleExclamationPoint } from '@o7/icon/lucide';
 	import { enhance } from '$app/forms';
 
 	let open = $state(false);
@@ -30,7 +30,7 @@
 		<div class="space-y-4 pb-4">
 			<div>
 				<h3 class="h3 mb-2 flex items-center gap-2 text-red-500">
-					<TriangleAlert size={20} />
+					<TriangleExclamationPoint size={20} />
 					Delete Account
 				</h3>
 				<p class="pb-2 text-gray-500">

@@ -1,0 +1,61 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "a6eee4c6-90cd-4587-8a0c-4f29546d6400",
+	"prevIds": ["9132a43c-d4a7-4495-9708-f9851b3818d8"],
+	"footprints": [
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "stores", "slug"],
+			"writes": [
+				"s|col|public.stores.slug",
+				"n|col|public.stores.slug",
+				"e|col|public.stores.slug"
+			],
+			"reads": ["n|tbl|public.stores", "n|sch|public"]
+		},
+		{
+			"statementType": "add_unique",
+			"statementTarget": ["table", "public", "stores"],
+			"writes": [
+				"s|uq|public.stores.stores_slug_unique",
+				"n|uq|public.stores.stores_slug_unique",
+				"e|uq|public.stores.stores_slug_unique",
+				"n|con|public.stores.stores_slug_unique",
+				"n|rel|public.stores_slug_unique"
+			],
+			"reads": ["n|tbl|public.stores", "n|sch|public", "n|col|public.stores.slug"]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "stores",
+				"name": "slug",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "stores",
+				"name": "stores_slug_unique",
+				"nameExplicit": false,
+				"columns": ["slug"],
+				"nullsNotDistinct": false,
+				"entityType": "uniques"
+			}
+		}
+	]
+}
