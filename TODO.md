@@ -134,7 +134,7 @@ Confirmed live, with platform and catalogue size measured directly.
 | chilisaus.be           | BE     | 130      | stub — revive         |
 | dekkerpepper.nl        | NL     | 81       | disabled (NL copy)    |
 | chardys.nl             | NL     | 12       | also a maker          |
-| hotta.eu               | EU     | 25       |                       |
+| hotta.eu               | EU     | 25       | disabled (403 on CI)  |
 | hotsauceemporium.co.uk | UK     | 906      |                       |
 | flowercityflavor.com   | US     | 524      | disabled (images 403) |
 | hotsaucedepot.com      | US     | 122      |                       |
