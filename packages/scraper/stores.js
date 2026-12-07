@@ -259,6 +259,9 @@ export const wooStores = [
 	},
 	{
 		key: 'hotta',
+		// Answers 403 to GitHub's runners from 2026-11-18 on, so every scrape run failed.
+		// Re-enable if it lets them through again.
+		disabled: true,
 		name: 'Hotta',
 		url: 'https://hotta.eu',
 		// Estonian by default.

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { BeamAvatar } from '@app/boring-avatars';
-	import { Trash2, Settings, Trophy } from '@o7/icon/lucide';
+	import { Trash, Settings, Trophy } from '@o7/icon/lucide';
 	import { enhance } from '$app/forms';
 	import StarRating from '#lib/components/StarRating.svelte';
 	import Meta from '#lib/components/Meta.svelte';
@@ -102,7 +102,7 @@
 									<input type="hidden" name="sauceId" value={sauce.sauceId} />
 
 									<button type="submit">
-										<Trash2 size={24}></Trash2>
+										<Trash size={24}></Trash>
 									</button>
 								</form>
 

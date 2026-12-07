@@ -3,7 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { usernameSchema, passwordSchema, emailSchema } from '#lib/validation/index.js';
 import { superValidate, message } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { auth } from '#lib/server/auth.js';
 import { APIError } from 'better-auth/api';
 

@@ -19,7 +19,7 @@ export async function createTestUser(opts: { verified: boolean }): Promise<TestU
 	if (!dbUrl) throw new Error('DATABASE_URL not set');
 
 	const client = postgres(dbUrl, { max: 1 });
-	const db = drizzle(client, { schema });
+	const db = drizzle({ client });
 
 	try {
 		const id = randomUUID();
@@ -31,7 +31,7 @@ export async function createTestUser(opts: { verified: boolean }): Promise<TestU
 		};
 
 		const setupAuth = betterAuth({
-			database: drizzleAdapter(db, { provider: 'pg' }),
+			database: drizzleAdapter(db, { provider: 'pg', schema }),
 			emailAndPassword: {
 				enabled: true,
 				requireEmailVerification: true

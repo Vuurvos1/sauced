@@ -3,7 +3,7 @@ import { checkins, hotSauces, user as userTable } from '@app/db/schema';
 import { error, fail } from '@sveltejs/kit';
 import { getAchievements } from '#lib/server/achievements/index.js';
 import { and, count, desc, eq, isNotNull, getTableColumns, not } from 'drizzle-orm';
-import { z } from 'zod/v4';
+import { z } from 'zod';
 
 export async function load({ params }) {
 	const username = params.slug;

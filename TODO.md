@@ -134,7 +134,7 @@ Confirmed live, with platform and catalogue size measured directly.
 | chilisaus.be           | BE     | 130      | stub — revive         |
 | dekkerpepper.nl        | NL     | 81       | disabled (NL copy)    |
 | chardys.nl             | NL     | 12       | also a maker          |
-| hotta.eu               | EU     | 25       |                       |
+| hotta.eu               | EU     | 25       | disabled (403 on CI)  |
 | hotsauceemporium.co.uk | UK     | 906      |                       |
 | flowercityflavor.com   | US     | 524      | disabled (images 403) |
 | hotsaucedepot.com      | US     | 122      |                       |
@@ -613,13 +613,10 @@ Heatsupply's WooCommerce already exposes structured attributes for two of these:
       drops the `wrangler` devDependency it needs.
 - [x] README doesn't mention how to run tests or that `.env.test` is required.
 - [ ] No Dependabot / Renovate config.
-- [ ] **Move pnpm settings to `pnpm-workspace.yaml` before switching to pnpm 11.** It
-      ignores the `pnpm` field in `package.json`, so `overrides` and the `@o7/icon`
-      `patchedDependencies` entry would silently stop applying. `/usr/bin/pnpm` is
-      already 11 and only hands off to 10.18 because of `packageManager`.
+- [x] Move pnpm settings to `pnpm-workspace.yaml` and upgrade to pnpm 12.
 - [ ] **Drop the `@o7/icon` patch** (`patches/@o7__icon@0.3.98.patch`) once upstream
       fixes SvelteKit 3 SSR (ottomated/o7-icon#4). Remove the `patchedDependencies`
-      entry in the root `package.json` in the same change as the version bump.
+      entry in `pnpm-workspace.yaml` in the same change as the version bump.
 - [x] better-auth only declares `@sveltejs/kit ^2` as a peer, so installs warn. Bump
       it once a release lists Kit 3. 1.7.25 lists `^2 || ^3`.
 - [x] Upgrade `eslint-plugin-svelte` 2 → 3. Its new recommended rules add 21 findings

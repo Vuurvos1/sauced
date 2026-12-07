@@ -1,0 +1,1908 @@
+{
+	"type": "base",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "b598de3b-66a7-4fce-8567-2b2826ee932d",
+	"prevIds": ["00000000-0000-0000-0000-000000000000"],
+	"footprints": [
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "role"],
+			"writes": [
+				"s|enum|public.role",
+				"n|enum|public.role",
+				"e|enum|public.role",
+				"n|type|public.role"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "checkins"],
+			"writes": [
+				"s|tbl|public.checkins",
+				"n|tbl|public.checkins",
+				"e|tbl|public.checkins",
+				"n|rel|public.checkins",
+				"n|type|public.checkins",
+				"n|rel|public.checkins_user_id_hot_sauce_id_pk"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "email_verification"],
+			"writes": [
+				"s|tbl|public.email_verification",
+				"n|tbl|public.email_verification",
+				"e|tbl|public.email_verification",
+				"n|rel|public.email_verification",
+				"n|type|public.email_verification",
+				"n|rel|public.email_verification_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "events"],
+			"writes": [
+				"s|tbl|public.events",
+				"n|tbl|public.events",
+				"e|tbl|public.events",
+				"n|rel|public.events",
+				"n|type|public.events",
+				"n|rel|public.events_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "followers"],
+			"writes": [
+				"s|tbl|public.followers",
+				"n|tbl|public.followers",
+				"e|tbl|public.followers",
+				"n|rel|public.followers",
+				"n|type|public.followers",
+				"n|rel|public.followers_follower_user_id_followed_user_id_pk"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "friends"],
+			"writes": [
+				"s|tbl|public.friends",
+				"n|tbl|public.friends",
+				"e|tbl|public.friends",
+				"n|rel|public.friends",
+				"n|type|public.friends",
+				"n|rel|public.friends_user_id_friend_user_id_pk"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "hot_sauces"],
+			"writes": [
+				"s|tbl|public.hot_sauces",
+				"n|tbl|public.hot_sauces",
+				"e|tbl|public.hot_sauces",
+				"n|rel|public.hot_sauces",
+				"n|type|public.hot_sauces",
+				"n|rel|public.hot_sauces_pkey",
+				"n|rel|public.hot_sauces_name_unique"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "makers"],
+			"writes": [
+				"s|tbl|public.makers",
+				"n|tbl|public.makers",
+				"e|tbl|public.makers",
+				"n|rel|public.makers",
+				"n|type|public.makers",
+				"n|rel|public.makers_pkey",
+				"n|rel|public.makers_name_unique"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "oauth_account"],
+			"writes": [
+				"s|tbl|public.oauth_account",
+				"n|tbl|public.oauth_account",
+				"e|tbl|public.oauth_account",
+				"n|rel|public.oauth_account",
+				"n|type|public.oauth_account",
+				"n|rel|public.oauth_account_user_id_provider_pk"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "password_reset_token"],
+			"writes": [
+				"s|tbl|public.password_reset_token",
+				"n|tbl|public.password_reset_token",
+				"e|tbl|public.password_reset_token",
+				"n|rel|public.password_reset_token",
+				"n|type|public.password_reset_token",
+				"n|rel|public.password_reset_token_pkey",
+				"n|rel|public.password_reset_token_token_hash_unique"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "session"],
+			"writes": [
+				"s|tbl|public.session",
+				"n|tbl|public.session",
+				"e|tbl|public.session",
+				"n|rel|public.session",
+				"n|type|public.session",
+				"n|rel|public.session_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "store_hot_sauces"],
+			"writes": [
+				"s|tbl|public.store_hot_sauces",
+				"n|tbl|public.store_hot_sauces",
+				"e|tbl|public.store_hot_sauces",
+				"n|rel|public.store_hot_sauces",
+				"n|type|public.store_hot_sauces",
+				"n|rel|public.store_hot_sauces_store_id_hot_sauce_id_pk"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "stores"],
+			"writes": [
+				"s|tbl|public.stores",
+				"n|tbl|public.stores",
+				"e|tbl|public.stores",
+				"n|rel|public.stores",
+				"n|type|public.stores",
+				"n|rel|public.stores_pkey",
+				"n|rel|public.stores_name_unique"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "user"],
+			"writes": [
+				"s|tbl|public.user",
+				"n|tbl|public.user",
+				"e|tbl|public.user",
+				"n|rel|public.user",
+				"n|type|public.user",
+				"n|rel|public.user_pkey",
+				"n|rel|public.user_username_unique",
+				"n|rel|public.user_email_unique"
+			],
+			"reads": ["n|sch|public", "n|enum|public.role"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "wishlist"],
+			"writes": [
+				"s|tbl|public.wishlist",
+				"n|tbl|public.wishlist",
+				"e|tbl|public.wishlist",
+				"n|rel|public.wishlist",
+				"n|type|public.wishlist",
+				"n|rel|public.wishlist_user_id_hot_sauce_id_pk"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "checkins"],
+			"writes": [
+				"s|fk|public.checkins.checkins_user_id_user_id_fk",
+				"n|fk|public.checkins.checkins_user_id_user_id_fk",
+				"e|fk|public.checkins.checkins_user_id_user_id_fk",
+				"n|con|public.checkins.checkins_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.checkins",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.checkins.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "checkins"],
+			"writes": [
+				"s|fk|public.checkins.checkins_hot_sauce_id_hot_sauces_id_fk",
+				"n|fk|public.checkins.checkins_hot_sauce_id_hot_sauces_id_fk",
+				"e|fk|public.checkins.checkins_hot_sauce_id_hot_sauces_id_fk",
+				"n|con|public.checkins.checkins_hot_sauce_id_hot_sauces_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.checkins",
+				"n|sch|public",
+				"n|tbl|public.hot_sauces",
+				"n|sch|public",
+				"n|col|public.checkins.hot_sauce_id",
+				"n|col|public.hot_sauces.id",
+				"e|uniqueness|public.hot_sauces.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "email_verification"],
+			"writes": [
+				"s|fk|public.email_verification.email_verification_user_id_user_id_fk",
+				"n|fk|public.email_verification.email_verification_user_id_user_id_fk",
+				"e|fk|public.email_verification.email_verification_user_id_user_id_fk",
+				"n|con|public.email_verification.email_verification_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.email_verification",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.email_verification.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "followers"],
+			"writes": [
+				"s|fk|public.followers.followers_follower_user_id_user_id_fk",
+				"n|fk|public.followers.followers_follower_user_id_user_id_fk",
+				"e|fk|public.followers.followers_follower_user_id_user_id_fk",
+				"n|con|public.followers.followers_follower_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.followers",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.followers.follower_user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "followers"],
+			"writes": [
+				"s|fk|public.followers.followers_followed_user_id_user_id_fk",
+				"n|fk|public.followers.followers_followed_user_id_user_id_fk",
+				"e|fk|public.followers.followers_followed_user_id_user_id_fk",
+				"n|con|public.followers.followers_followed_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.followers",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.followers.followed_user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "friends"],
+			"writes": [
+				"s|fk|public.friends.friends_user_id_user_id_fk",
+				"n|fk|public.friends.friends_user_id_user_id_fk",
+				"e|fk|public.friends.friends_user_id_user_id_fk",
+				"n|con|public.friends.friends_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.friends",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.friends.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "friends"],
+			"writes": [
+				"s|fk|public.friends.friends_friend_user_id_user_id_fk",
+				"n|fk|public.friends.friends_friend_user_id_user_id_fk",
+				"e|fk|public.friends.friends_friend_user_id_user_id_fk",
+				"n|con|public.friends.friends_friend_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.friends",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.friends.friend_user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "hot_sauces"],
+			"writes": [
+				"s|fk|public.hot_sauces.hot_sauces_maker_id_makers_maker_id_fk",
+				"n|fk|public.hot_sauces.hot_sauces_maker_id_makers_maker_id_fk",
+				"e|fk|public.hot_sauces.hot_sauces_maker_id_makers_maker_id_fk",
+				"n|con|public.hot_sauces.hot_sauces_maker_id_makers_maker_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.hot_sauces",
+				"n|sch|public",
+				"n|tbl|public.makers",
+				"n|sch|public",
+				"n|col|public.hot_sauces.maker_id",
+				"n|col|public.makers.maker_id",
+				"e|uniqueness|public.makers.maker_id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "oauth_account"],
+			"writes": [
+				"s|fk|public.oauth_account.oauth_account_user_id_user_id_fk",
+				"n|fk|public.oauth_account.oauth_account_user_id_user_id_fk",
+				"e|fk|public.oauth_account.oauth_account_user_id_user_id_fk",
+				"n|con|public.oauth_account.oauth_account_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.oauth_account",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.oauth_account.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "password_reset_token"],
+			"writes": [
+				"s|fk|public.password_reset_token.password_reset_token_user_id_user_id_fk",
+				"n|fk|public.password_reset_token.password_reset_token_user_id_user_id_fk",
+				"e|fk|public.password_reset_token.password_reset_token_user_id_user_id_fk",
+				"n|con|public.password_reset_token.password_reset_token_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.password_reset_token",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.password_reset_token.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "session"],
+			"writes": [
+				"s|fk|public.session.session_user_id_user_id_fk",
+				"n|fk|public.session.session_user_id_user_id_fk",
+				"e|fk|public.session.session_user_id_user_id_fk",
+				"n|con|public.session.session_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.session",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.session.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "store_hot_sauces"],
+			"writes": [
+				"s|fk|public.store_hot_sauces.store_hot_sauces_hot_sauce_id_hot_sauces_id_fk",
+				"n|fk|public.store_hot_sauces.store_hot_sauces_hot_sauce_id_hot_sauces_id_fk",
+				"e|fk|public.store_hot_sauces.store_hot_sauces_hot_sauce_id_hot_sauces_id_fk",
+				"n|con|public.store_hot_sauces.store_hot_sauces_hot_sauce_id_hot_sauces_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.store_hot_sauces",
+				"n|sch|public",
+				"n|tbl|public.hot_sauces",
+				"n|sch|public",
+				"n|col|public.store_hot_sauces.hot_sauce_id",
+				"n|col|public.hot_sauces.id",
+				"e|uniqueness|public.hot_sauces.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "store_hot_sauces"],
+			"writes": [
+				"s|fk|public.store_hot_sauces.store_hot_sauces_store_id_stores_store_id_fk",
+				"n|fk|public.store_hot_sauces.store_hot_sauces_store_id_stores_store_id_fk",
+				"e|fk|public.store_hot_sauces.store_hot_sauces_store_id_stores_store_id_fk",
+				"n|con|public.store_hot_sauces.store_hot_sauces_store_id_stores_store_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.store_hot_sauces",
+				"n|sch|public",
+				"n|tbl|public.stores",
+				"n|sch|public",
+				"n|col|public.store_hot_sauces.store_id",
+				"n|col|public.stores.store_id",
+				"e|uniqueness|public.stores.store_id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "wishlist"],
+			"writes": [
+				"s|fk|public.wishlist.wishlist_user_id_user_id_fk",
+				"n|fk|public.wishlist.wishlist_user_id_user_id_fk",
+				"e|fk|public.wishlist.wishlist_user_id_user_id_fk",
+				"n|con|public.wishlist.wishlist_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.wishlist",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.wishlist.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "wishlist"],
+			"writes": [
+				"s|fk|public.wishlist.wishlist_hot_sauce_id_hot_sauces_id_fk",
+				"n|fk|public.wishlist.wishlist_hot_sauce_id_hot_sauces_id_fk",
+				"e|fk|public.wishlist.wishlist_hot_sauce_id_hot_sauces_id_fk",
+				"n|con|public.wishlist.wishlist_hot_sauce_id_hot_sauces_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.wishlist",
+				"n|sch|public",
+				"n|tbl|public.hot_sauces",
+				"n|sch|public",
+				"n|col|public.wishlist.hot_sauce_id",
+				"n|col|public.hot_sauces.id",
+				"e|uniqueness|public.hot_sauces.id"
+			]
+		}
+	],
+	"ddl": [
+		{
+			"schema": "public",
+			"name": "checkins",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "email_verification",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "events",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "followers",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "friends",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "hot_sauces",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "makers",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "oauth_account",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "password_reset_token",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "session",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "store_hot_sauces",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "stores",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "user",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "wishlist",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "role",
+			"values": ["admin", "moderator", "user"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "hot_sauce_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "rating",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "review",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "''",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "flagged",
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "updated_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "email_verification",
+			"name": "id",
+			"type": "serial",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "email_verification",
+			"name": "user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "email_verification",
+			"name": "email",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "email_verification",
+			"name": "token",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "email_verification",
+			"name": "expires_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "event_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "name",
+			"type": "varchar(256)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "description",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "''",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "event_date",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "location",
+			"type": "varchar(256)",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "updated_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "followers",
+			"name": "follower_id",
+			"type": "serial",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "followers",
+			"name": "follower_user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "followers",
+			"name": "followed_user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "followers",
+			"name": "followed_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "friends",
+			"name": "friend_id",
+			"type": "serial",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "friends",
+			"name": "user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "friends",
+			"name": "friend_user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "friends",
+			"name": "became_friends_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "name",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "description",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "''",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "image_url",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "scovile",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "maker_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "updated_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "maker_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "name",
+			"type": "varchar(256)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "description",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "''",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "website",
+			"type": "varchar(256)",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "updated_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "oauth_account",
+			"name": "user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "oauth_account",
+			"name": "provider",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "oauth_account",
+			"name": "provider_user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "oauth_account",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "password_reset_token",
+			"name": "id",
+			"type": "serial",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "password_reset_token",
+			"name": "user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "password_reset_token",
+			"name": "token_hash",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "password_reset_token",
+			"name": "expires_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "expires_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "hot_sauce_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "store_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "url",
+			"type": "varchar(256)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "updated_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "store_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "name",
+			"type": "varchar(256)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "description",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": "''",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "url",
+			"type": "varchar(256)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "updated_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "username",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "password_hash",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "role",
+			"type": "role",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'user'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "email",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "is_email_verified",
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "auth_methods",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 1,
+			"default": "'{}'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "wishlist",
+			"name": "user_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "wishlist",
+			"name": "hot_sauce_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "wishlist",
+			"name": "created_at",
+			"type": "timestamp",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "checkins_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "checkins_hot_sauce_id_hot_sauces_id_fk",
+			"nameExplicit": false,
+			"columns": ["hot_sauce_id"],
+			"schemaTo": "public",
+			"tableTo": "hot_sauces",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "email_verification",
+			"name": "email_verification_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "followers",
+			"name": "followers_follower_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["follower_user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "followers",
+			"name": "followers_followed_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["followed_user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "friends",
+			"name": "friends_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "friends",
+			"name": "friends_friend_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["friend_user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "hot_sauces_maker_id_makers_maker_id_fk",
+			"nameExplicit": false,
+			"columns": ["maker_id"],
+			"schemaTo": "public",
+			"tableTo": "makers",
+			"columnsTo": ["maker_id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "oauth_account",
+			"name": "oauth_account_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "password_reset_token",
+			"name": "password_reset_token_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "NO ACTION",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "session_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "store_hot_sauces_hot_sauce_id_hot_sauces_id_fk",
+			"nameExplicit": false,
+			"columns": ["hot_sauce_id"],
+			"schemaTo": "public",
+			"tableTo": "hot_sauces",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "store_hot_sauces_store_id_stores_store_id_fk",
+			"nameExplicit": false,
+			"columns": ["store_id"],
+			"schemaTo": "public",
+			"tableTo": "stores",
+			"columnsTo": ["store_id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "wishlist",
+			"name": "wishlist_user_id_user_id_fk",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "wishlist",
+			"name": "wishlist_hot_sauce_id_hot_sauces_id_fk",
+			"nameExplicit": false,
+			"columns": ["hot_sauce_id"],
+			"schemaTo": "public",
+			"tableTo": "hot_sauces",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "checkins",
+			"name": "checkins_user_id_hot_sauce_id_pk",
+			"columns": ["user_id", "hot_sauce_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "email_verification",
+			"name": "email_verification_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "events",
+			"name": "events_pkey",
+			"columns": ["event_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "followers",
+			"name": "followers_follower_user_id_followed_user_id_pk",
+			"columns": ["follower_user_id", "followed_user_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "friends",
+			"name": "friends_user_id_friend_user_id_pk",
+			"columns": ["user_id", "friend_user_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "hot_sauces_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "makers_pkey",
+			"columns": ["maker_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "oauth_account",
+			"name": "oauth_account_user_id_provider_pk",
+			"columns": ["user_id", "provider"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "password_reset_token",
+			"name": "password_reset_token_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "session_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "store_hot_sauces",
+			"name": "store_hot_sauces_store_id_hot_sauce_id_pk",
+			"columns": ["store_id", "hot_sauce_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "stores_pkey",
+			"columns": ["store_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "user_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "wishlist",
+			"name": "wishlist_user_id_hot_sauce_id_pk",
+			"columns": ["user_id", "hot_sauce_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "hot_sauces",
+			"name": "hot_sauces_name_unique",
+			"nameExplicit": false,
+			"columns": ["name"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "makers",
+			"name": "makers_name_unique",
+			"nameExplicit": false,
+			"columns": ["name"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "password_reset_token",
+			"name": "password_reset_token_token_hash_unique",
+			"nameExplicit": false,
+			"columns": ["token_hash"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "stores",
+			"name": "stores_name_unique",
+			"nameExplicit": false,
+			"columns": ["name"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "user_username_unique",
+			"nameExplicit": false,
+			"columns": ["username"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "user_email_unique",
+			"nameExplicit": false,
+			"columns": ["email"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		}
+	]
+}

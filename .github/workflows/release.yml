@@ -68,19 +68,6 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
-      # Only public, build-time values here. The build loads the server to analyse
-      # routes, so the runtime variables must exist, but they are not inlined: the
-      # real values are Worker secrets (see README.md). Better Auth refuses an empty
-      # secret even then, hence the placeholder.
-      - name: Build the site
-        run: pnpm --filter @app/site build
-        env:
-          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
-          BETTER_AUTH_SECRET: build-placeholder-not-used-at-runtime
-          GOOGLE_CLIENT_ID: ''
-          GOOGLE_CLIENT_SECRET: ''
-          RESEND_API_KEY: ''
-
       # wrangler.jsonc names the Hyperdrive config; OpenTofu (infra/) owns it and its
       # id. Looked up here so the id is never copied by hand.
       - name: Resolve the Hyperdrive id
@@ -95,6 +82,22 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
 
+      # Only public, build-time values here. The build loads the server to analyse
+      # routes, so the runtime variables must exist, but they are not inlined: the
+      # real values are Worker secrets (see README.md). Better Auth refuses an empty
+      # secret even then, hence the placeholder.
+      - name: Build the site
+        run: pnpm --filter @app/site build
+        env:
+          # The build writes the Worker's name and bindings for this environment; wrangler
+          # deploy takes them from there and ignores --env.
+          CLOUDFLARE_ENV: ${{ env.WRANGLER_ENV }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+          BETTER_AUTH_SECRET: build-placeholder-not-used-at-runtime
+          GOOGLE_CLIENT_ID: ''
+          GOOGLE_CLIENT_SECRET: ''
+          RESEND_API_KEY: ''
+
       # GitHub is the one place secrets are kept; each deploy uploads them with the new
       # version, so a changed secret goes live on the next release (or a manual run).
       - name: Deploy the site
@@ -104,7 +107,7 @@ jobs:
           jq -n '{BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID: env.GOOGLE_CLIENT_ID,
             GOOGLE_CLIENT_SECRET: env.GOOGLE_CLIENT_SECRET, RESEND_API_KEY: env.RESEND_API_KEY}
             | if any(.[]; . == "") then error("a Worker secret is missing from the GitHub environment") end' > "$secrets"
-          pnpm wrangler deploy --env "$WRANGLER_ENV" --secrets-file "$secrets"
+          pnpm wrangler deploy --secrets-file "$secrets"
           rm "$secrets"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

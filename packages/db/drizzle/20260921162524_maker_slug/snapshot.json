@@ -1,0 +1,61 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "a5df605d-aced-40e9-9d2c-dcb21b3bd1c5",
+	"prevIds": ["75fdc2f1-6d1f-4e6e-ae0e-4a055277cb2e"],
+	"footprints": [
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "makers", "slug"],
+			"writes": [
+				"s|col|public.makers.slug",
+				"n|col|public.makers.slug",
+				"e|col|public.makers.slug"
+			],
+			"reads": ["n|tbl|public.makers", "n|sch|public"]
+		},
+		{
+			"statementType": "add_unique",
+			"statementTarget": ["table", "public", "makers"],
+			"writes": [
+				"s|uq|public.makers.makers_slug_unique",
+				"n|uq|public.makers.makers_slug_unique",
+				"e|uq|public.makers.makers_slug_unique",
+				"n|con|public.makers.makers_slug_unique",
+				"n|rel|public.makers_slug_unique"
+			],
+			"reads": ["n|tbl|public.makers", "n|sch|public", "n|col|public.makers.slug"]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "makers",
+				"name": "slug",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "makers",
+				"name": "makers_slug_unique",
+				"nameExplicit": false,
+				"columns": ["slug"],
+				"nullsNotDistinct": false,
+				"entityType": "uniques"
+			}
+		}
+	]
+}

@@ -1,0 +1,147 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "d94e16da-0ea7-4ac3-8b58-a53264569bc7",
+	"prevIds": ["57e69bcc-76df-43d1-8e56-e1bd4fb716fe"],
+	"footprints": [
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "hot_sauces", "hot_sauces_name_trgm_idx"],
+			"writes": [
+				"s|idx|public.hot_sauces_name_trgm_idx",
+				"n|idx|public.hot_sauces_name_trgm_idx",
+				"e|idx|public.hot_sauces_name_trgm_idx",
+				"n|rel|public.hot_sauces_name_trgm_idx"
+			],
+			"reads": ["n|tbl|public.hot_sauces", "n|sch|public"]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "hot_sauces", "hot_sauces_description_trgm_idx"],
+			"writes": [
+				"s|idx|public.hot_sauces_description_trgm_idx",
+				"n|idx|public.hot_sauces_description_trgm_idx",
+				"e|idx|public.hot_sauces_description_trgm_idx",
+				"n|rel|public.hot_sauces_description_trgm_idx"
+			],
+			"reads": ["n|tbl|public.hot_sauces", "n|sch|public"]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "makers", "makers_name_trgm_idx"],
+			"writes": [
+				"s|idx|public.makers_name_trgm_idx",
+				"n|idx|public.makers_name_trgm_idx",
+				"e|idx|public.makers_name_trgm_idx",
+				"n|rel|public.makers_name_trgm_idx"
+			],
+			"reads": ["n|tbl|public.makers", "n|sch|public"]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "stores", "stores_name_trgm_idx"],
+			"writes": [
+				"s|idx|public.stores_name_trgm_idx",
+				"n|idx|public.stores_name_trgm_idx",
+				"e|idx|public.stores_name_trgm_idx",
+				"n|rel|public.stores_name_trgm_idx"
+			],
+			"reads": ["n|tbl|public.stores", "n|sch|public"]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "hot_sauces",
+				"name": "hot_sauces_name_trgm_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "\"name\" gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "gin",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "hot_sauces",
+				"name": "hot_sauces_description_trgm_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "\"description\" gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "gin",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "makers",
+				"name": "makers_name_trgm_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "\"name\" gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "gin",
+				"entityType": "indexes"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "stores",
+				"name": "stores_name_trgm_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "\"name\" gin_trgm_ops",
+						"isExpression": true,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": null
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "gin",
+				"entityType": "indexes"
+			}
+		}
+	]
+}

@@ -1,0 +1,172 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "33d64a69-bdd9-4c62-8252-bf9329f3af1a",
+	"prevIds": ["f75838b5-383f-4f6f-9481-fa43d33d07f7"],
+	"footprints": [
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "achievement"],
+			"writes": [
+				"s|enum|public.achievement",
+				"n|enum|public.achievement",
+				"e|enum|public.achievement",
+				"n|type|public.achievement"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "achievements"],
+			"writes": [
+				"s|tbl|public.achievements",
+				"n|tbl|public.achievements",
+				"e|tbl|public.achievements",
+				"n|rel|public.achievements",
+				"n|type|public.achievements",
+				"n|rel|public.achievements_user_id_achievement_name_pk"
+			],
+			"reads": ["n|sch|public", "n|enum|public.achievement"]
+		},
+		{
+			"statementType": "alter_column",
+			"statementTarget": ["column", "public", "hot_sauces", "slug"],
+			"writes": ["s|colprop|public.hot_sauces.slug.default"],
+			"reads": ["n|tbl|public.hot_sauces", "n|sch|public", "n|col|public.hot_sauces.slug"],
+			"sqlHash": "929f5d884e514785"
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "achievements"],
+			"writes": [
+				"s|fk|public.achievements.achievements_user_id_user_id_fk",
+				"n|fk|public.achievements.achievements_user_id_user_id_fk",
+				"e|fk|public.achievements.achievements_user_id_user_id_fk",
+				"n|con|public.achievements.achievements_user_id_user_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.achievements",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.achievements.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "achievements",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "achievement",
+				"values": [
+					"first-burn",
+					"scorched-earth",
+					"capsaicin-connoisseur",
+					"first-review",
+					"spice-critic",
+					"capsaicin-columnist",
+					"hot-take-machine",
+					"blazing-bard",
+					"the-last-dab",
+					"da-bomb"
+				],
+				"entityType": "enums"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "achievements",
+				"name": "user_id",
+				"type": "uuid",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "achievements",
+				"name": "achievement_name",
+				"type": "achievement",
+				"typeSchema": "public",
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "achievements",
+				"name": "created_at",
+				"type": "timestamp",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "achievements",
+				"name": "achievements_user_id_user_id_fk",
+				"nameExplicit": false,
+				"columns": ["user_id"],
+				"schemaTo": "public",
+				"tableTo": "user",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "CASCADE",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "achievements",
+				"name": "achievements_user_id_achievement_name_pk",
+				"columns": ["user_id", "achievement_name"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "alter",
+			"key": "columns\u0000[\"public\",\"hot_sauces\",\"slug\"]",
+			"set": {
+				"default": null
+			}
+		}
+	]
+}

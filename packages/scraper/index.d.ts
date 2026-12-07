@@ -56,8 +56,11 @@ export type StoredSauce = {
 export type GetSauceUrls = (url: string, options: ScrapeSauceOptions) => Promise<string[]>;
 export type ScrapeSauce = (url: string, options: ScrapeSauceOptions) => Promise<Sauce | null>;
 
+/** A store as configured: its `slug` is derived from the name when the stores are upserted. */
+export type StoreConfig = Omit<StoreInsert, 'slug'> & { slug?: string };
+
 // Could be a class with method chaining?
-export type SauceScraper = StoreInsert & {
+export type SauceScraper = StoreConfig & {
 	/** Language the shop publishes in. Non-English shops only fill empty descriptions. */
 	language?: string;
 	getSauceUrls: GetSauceUrls;
@@ -65,7 +68,7 @@ export type SauceScraper = StoreInsert & {
 };
 
 /** Shared by every store served from a paginated JSON catalogue. */
-export type BaseScraperConfig = StoreInsert & {
+export type BaseScraperConfig = StoreConfig & {
 	/** Registry key in `scrapers.js`, and the cache directory name. */
 	key: string;
 	/** Kept out of `scrape all`; still runnable by key. */

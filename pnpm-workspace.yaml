@@ -2,11 +2,23 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
+preferWorkspacePackages: true
+engineStrict: true
+
+# Their install scripts only check or optimise the binary, which the platform package
+# already ships, so nothing here needs to run.
+allowBuilds:
+  esbuild: false
+  workerd: false
+
 catalog:
   # Both @app/db and @app/site list it, so drizzle-orm resolves with the same peers
   # in each and their types stay compatible.
-  '@electric-sql/pglite': ^0.5.16
-  drizzle-kit: ^0.31.11
-  drizzle-orm: ^0.45.4
-  drizzle-zod: ^0.8.3
-  postgres: ^3.4.9
+  '@electric-sql/pglite': ^0.6.1
+  drizzle-kit: 1.0.0-rc.6
+  drizzle-orm: 1.0.0-rc.6
+  postgres: ^4.2.0
+
+permissions:
+  drizzle-kit:
+    skills: false
